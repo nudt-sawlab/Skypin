@@ -1,7 +1,5 @@
 # skypin
 
-Skypin matches UAV query images with georeferenced reference maps using RoMa or Efficient LoFTR, then estimates target locations with homography or ray-tracing methods.
-
 ## Run
 
 Create and activate the Conda environment from the project root:
