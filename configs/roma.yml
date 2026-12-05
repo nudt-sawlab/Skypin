@@ -1,0 +1,16 @@
+default: &default
+  class: "RoMa"
+example:
+  class: 'RoMa'
+  variant: 'outdoor'  # 可省略，默认就是 outdoor
+  # weights_path: 'pretrained/roma/roma_outdoor.pth'
+  weights_path: 'pretrained/roma/minima_roma.pth'
+
+  dinov2_weights_path: 'pretrained/roma/dinov2_vitl14_pretrain.pth'
+
+  # 粗匹配仅使用 DINOv2 特征；默认使用完整匹配器。
+  use_coarse_only: False
+  # early_return_scale: 4   # 中间尺度模式，取 corresps[4]（140×140）
+  
+  coarse_res: 560      # 需14的倍数，输出网格为 560/14=40×40
+  # upsample_res: 864    # 细匹配时的输出分辨率

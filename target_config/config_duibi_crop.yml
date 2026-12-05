@@ -1,0 +1,81 @@
+data_path: "data/{scene}_{modality}/{map_type}/{method}_2crop"
+yaw_flag: false
+# 默认处理所选场景和模态的图像目录。
+
+# 可选项配置
+modalities: ["rgb","thermal"]  # 数据类型：rgb 和/或 thermal
+methods: ["roma", "eloftr"]
+scenes: ["scene1","scene2","scene3","scene4","scene5","scene6","scene7","scene8",
+        "scene1_ther","scene2_ther","scene3_ther","scene4_ther","scene5_ther","scene6_ther","scene7_ther","scene8_ther","scene8_foggy"]  # 示例数据包含 scene1；其他场景需自行提供地图和影像。
+map_types: ["sat","uav"]  # 地图类型：satellite 和 uav
+
+# 默认选择（可以注释掉不需要的）
+selected_modalities: ["thermal"]  # 选择的数据类型
+selected_methods: ["roma"]  # 选择的匹配方法
+selected_scenes: ["scene1"]
+selected_map_types: ["sat"]  # 选择的地图类型（多个值，如果设置了这个，会忽略selected_map_type）
+
+device: "cuda"
+
+seed:
+  seed_int_trans_x: 0
+  seed_num_trans_x: 1
+  seed_int_trans_y: 0
+  seed_num_trans_y: 1
+  seed_int_trans_z: 0
+  seed_num_trans_z: 1
+  seed_int_yaw: 1
+  seed_num_yaw: 1
+
+query:
+  query_path_template: "data/dji_dataset/data/{scene}/{modality}/img"
+  query_txt_path_template: "data/dji_dataset/data/{scene}/{modality}/subs_all.txt"
+  pixel_json_path_template: "data/dji_dataset/data/{scene}/{modality}/pixel.json"
+  # 固定GT路径（若设置此项，则所有实验统一使用该路径）
+  GT_path: "data/dji_dataset/data/GT.json"
+  single_query_enable: false
+  # single_query_name: ["20250814_103439813"]  # scene1 热红外样图
+  # pitch角度过滤范围（可选，不设置则不过滤）
+  # pitch_range: [-33, -27]  # 只测试 -30±3 度的图片
+
+
+
+ref:
+  ref_path_template: "data/{scene}_{modality}/{map_type}/{method}_2crop/reference/"
+  ref_rgb_path_template: "data/{scene}_{modality}/{map_type}/{method}_2crop/reference/rgb"
+  ref_depth_path_template: "data/{scene}_{modality}/{map_type}/{method}_2crop/reference/npy"
+  ref_npy_path_template: "data/{scene}_{modality}/{map_type}/{method}_2crop/reference/world_point.npy"
+  
+
+result:  
+  match_save_path_template: "data/{scene}_{modality}/{map_type}/{method}_2crop/match"
+  homography_flag: true
+  homography_save_path_template: "data/{scene}_{modality}/{map_type}/{method}_2crop/homography"
+  homography_json_template: "output/result_homography/2crop/{map_type}/{scene}/{modality}/{method}_{modality}.json"
+  ray_trace_flag: true  
+  ray_trace_save_path_template: "data/{scene}_{modality}/{map_type}/{method}_2crop/ray_trace"
+  ray_trace_json_template: "output/result_raytrace/2crop/{map_type}/{scene}/{modality}/{method}_{modality}.json"
+
+
+debug: false  # 设置为false来执行定位，true只生成可视化图片
+debug_path: "data/{scene}_{modality}/{map_type}/{method}_2crop/debug"
+# 启用多比例定位测试：每个比例的定位结果会保存为 query_ratio10, query_ratio20 等
+test_all_ratios: true  
+
+rot:
+  rot_flag: true  
+  rot_save_path_template: "data/{scene}_{modality}/{map_type}/{method}_2crop/rot/"
+
+
+# Map配置 - 不同sequence和map类型对应的DSM/DOM路径
+map:
+  sat:
+    scene1: 
+      ref_DSM_path: "data/reference/Satellite/jadebay/fcw_hangtian_DSM.tif"
+      ref_DOM_path: "data/reference/Satellite/jadebay/fcw_hangtian_DOM.tif"
+
+  uav:
+    scene1:
+      ref_DSM_path: "data/reference/UAV/jadebay/0.5_DSM_new.tif"
+      ref_DOM_path: "data/reference/UAV/jadebay/0.5_DOM_new.tif"
+    

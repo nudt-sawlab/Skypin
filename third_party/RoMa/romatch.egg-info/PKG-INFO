@@ -1,0 +1,21 @@
+Metadata-Version: 2.4
+Name: romatch
+Version: 0.0.2
+Author: Johan Edstedt
+License-File: LICENSE
+Requires-Dist: torch
+Requires-Dist: einops
+Requires-Dist: torchvision
+Requires-Dist: opencv-python
+Requires-Dist: kornia
+Requires-Dist: albumentations
+Requires-Dist: loguru
+Requires-Dist: tqdm
+Requires-Dist: matplotlib
+Requires-Dist: h5py
+Requires-Dist: wandb
+Requires-Dist: timm
+Requires-Dist: poselib
+Dynamic: author
+Dynamic: license-file
+Dynamic: requires-dist
